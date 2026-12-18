@@ -44,6 +44,7 @@ class HandTracker:
         self.tip_ids = [4, 8, 12, 16, 20]
 
         self.landmark_list = []
+        self.results = None
 
     def detect_hands(self, frame, draw=True):
 
