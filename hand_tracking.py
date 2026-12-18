@@ -31,6 +31,7 @@ class HandTracker:
         self.tip_ids = [4, 8, 12, 16, 20]
 
         self.landmark_list = []
+        self.results = None
 
     def detect_hands(self, frame, draw=True):
 
@@ -54,26 +55,32 @@ class HandTracker:
 
         return frame
 
-    def find_position(self, frame, hand_no=0):
+   
+def find_position(self, frame, hand_no=0):
 
-        self.landmark_list = []
+    self.landmark_list = []
 
-        if self.results.multi_hand_landmarks:
-
-            my_hand = self.results.multi_hand_landmarks[hand_no]
-
-            h, w, c = frame.shape
-
-            for idx, lm in enumerate(my_hand.landmark):
-
-                cx = int(lm.x * w)
-                cy = int(lm.y * h)
-
-                self.landmark_list.append(
-                    [idx, cx, cy]
-                )
-
+    if self.results is None:
         return self.landmark_list
+
+    if not self.results.multi_hand_landmarks:
+        return self.landmark_list
+
+    if hand_no < 0 or hand_no >= len(self.results.multi_hand_landmarks):
+        return self.landmark_list
+
+    my_hand = self.results.multi_hand_landmarks[hand_no]
+
+    h, w, c = frame.shape
+
+    for idx, lm in enumerate(my_hand.landmark):
+        cx = int(lm.x * w)
+        cy = int(lm.y * h)
+
+        self.landmark_list.append([idx, cx, cy])
+
+    return self.landmark_list
+
 
     def fingers_up(self):
 
