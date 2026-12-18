@@ -27,7 +27,8 @@ class VolumeController:
         min_distance=30,
         max_distance=250
     ):
-
+        if min_distance >= max_distance:
+          raise ValueError("max_distance must be greater than min_distance")
         volume_percent = np.interp(
             distance,
             [min_distance, max_distance],
