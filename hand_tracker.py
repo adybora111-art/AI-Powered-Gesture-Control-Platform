@@ -70,57 +70,29 @@ class HandTracker:
 
         return frame
 
-    def find_position(self, frame, hand_no=0):
+            def find_position(self, frame, hand_no=0):
 
-        self.landmark_list = []
+               self.landmark_list = []
 
-        if self.results.multi_hand_landmarks:
+              if self.results is None:
+               return self.landmark_list
 
-            my_hand = self.results.multi_hand_landmarks[hand_no]
+             if not self.results.multi_hand_landmarks:
+             return self.landmark_list
 
-            h, w, c = frame.shape
+             if hand_no < 0 or hand_no >= len(self.results.multi_hand_landmarks):
+             return self.landmark_list
 
-            x_list = []
-            y_list = []
+               my_hand = self.results.multi_hand_landmarks[hand_no]
 
-            for idx, lm in enumerate(my_hand.landmark):
+               h, w, c = frame.shape
+             for idx, lm in enumerate(my_hand.landmark):
+              cx = int(lm.x * w)
+              cy = int(lm.y * h)
 
-                cx = int(lm.x * w)
-                cy = int(lm.y * h)
+              self.landmark_list.append([idx, cx, cy])
 
-                x_list.append(cx)
-                y_list.append(cy)
-
-                self.landmark_list.append(
-                    [idx, cx, cy]
-                )
-
-            xmin = min(x_list)
-            xmax = max(x_list)
-
-            ymin = min(y_list)
-            ymax = max(y_list)
-
-            cv2.rectangle(
-                frame,
-                (xmin - 20, ymin - 20),
-                (xmax + 20, ymax + 20),
-                (0, 255, 0),
-                2
-            )
-
-            cv2.putText(
-                frame,
-                "HAND DETECTED",
-                (xmin, ymin - 30),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                (0, 255, 0),
-                2
-            )
-
-        return self.landmark_list
-
+            return self.landmark_list
     def fingers_up(self):
 
         fingers = []
