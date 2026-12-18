@@ -71,11 +71,21 @@ class HandTracker:
         return frame
 
             def find_position(self, frame, hand_no=0):
+                """
+    Returns the pixel coordinates of detected hand landmarks.
+
+    Args:
+        frame: Current camera frame.
+        hand_no: Index of the detected hand.
+
+    Returns:
+        List of landmarks containing [id, x, y].
+    """
 
                self.landmark_list = []
 
-              if self.results is None:
-               return self.landmark_list
+             if self.results is None:
+             return self.landmark_list
 
              if not self.results.multi_hand_landmarks:
              return self.landmark_list
@@ -92,7 +102,7 @@ class HandTracker:
 
               self.landmark_list.append([idx, cx, cy])
 
-            return self.landmark_list
+              return self.landmark_list
     def fingers_up(self):
 
         fingers = []
