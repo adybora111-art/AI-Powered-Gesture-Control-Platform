@@ -22,14 +22,21 @@ A real-time computer vision application that uses hand gestures to control Windo
 * Pycaw
 * Screen Brightness Control
 
+
 ## Supported Gestures
 
-| Gesture               | Action             |
-| --------------------- | ------------------ |
-| Index Finger          | Volume Control     |
-| Index + Middle Finger | Brightness Control |
-| Fist                  | Mute               |
-| Open Palm             | Tracking Active    |
+| Gesture | Recognition | Action |
+|---|---|---|
+| Index Finger | Volume Control | Controls system volume |
+| Index + Middle Finger | Brightness Control | Controls screen brightness |
+| Fist | Mute | Recognized, but mute action is not currently connected |
+| Open Palm | Open Palm | Gesture recognized without a system action |
+
+## Current Limitations
+
+- Mute gesture recognition is implemented, but system mute functionality is not yet connected.
+- Gesture tracking requires a working webcam.
+
 
 ## Future Improvements
 
