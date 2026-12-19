@@ -32,7 +32,10 @@ class GestureDatabase:
         self,
         gesture,
         value
+        
     ):
+        if not isinstance(gesture, str) or not gesture.strip():
+            return
 
         timestamp = datetime.now().strftime(
             "%Y-%m-%d %H:%M:%S"
