@@ -123,6 +123,8 @@ def find_position(self, frame, hand_no=0):
         return length
 
     def get_gesture(self):
+        if len(self.landmark_list) != 21:
+          return "No Hand Detected"
 
         fingers = self.fingers_up()
 
