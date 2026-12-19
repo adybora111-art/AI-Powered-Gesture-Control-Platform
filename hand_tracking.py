@@ -105,6 +105,8 @@ def find_position(self, frame, hand_no=0):
         return fingers
 
     def get_distance(self, p1, p2):
+        if p1 >= len(self.landmark_list) or p2 >= len(self.landmark_list):
+           return 0
 
         if len(self.landmark_list) == 0:
             return 0
