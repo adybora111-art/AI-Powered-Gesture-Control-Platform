@@ -36,6 +36,8 @@ class GestureDatabase:
     ):
         if not isinstance(gesture, str) or not gesture.strip():
             return
+        if not isinstance(value, int) or value < 0:
+           return
 
         timestamp = datetime.now().strftime(
             "%Y-%m-%d %H:%M:%S"
