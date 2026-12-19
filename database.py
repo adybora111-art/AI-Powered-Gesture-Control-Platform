@@ -14,6 +14,7 @@ class GestureDatabase:
         self.cursor = self.conn.cursor()
 
         self.create_table()
+        
 
     def create_table(self):
 
@@ -82,3 +83,8 @@ class GestureDatabase:
     def close(self):
 
         self.conn.close()
+    def __enter__(self):
+         return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+       self.close()
