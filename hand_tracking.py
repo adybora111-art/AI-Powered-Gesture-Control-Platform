@@ -83,8 +83,9 @@ def find_position(self, frame, hand_no=0):
 
 
     def fingers_up(self):
-
-        fingers = []
+        if len(self.landmark_list) != 21:
+          return []
+            fingers = []
 
         if len(self.landmark_list) == 0:
             return []
