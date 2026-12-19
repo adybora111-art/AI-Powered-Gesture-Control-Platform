@@ -54,6 +54,8 @@ class GestureDatabase:
         self.conn.commit()
 
     def get_recent_logs(self, limit=20):
+        if not isinstance(limit, int) or limit <= 0:
+            return []
 
         self.cursor.execute("""
         SELECT *
