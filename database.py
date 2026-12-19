@@ -18,16 +18,25 @@ class GestureDatabase:
 
     def create_table(self):
 
-        self.cursor.execute("""
-        CREATE TABLE IF NOT EXISTS gesture_logs(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            timestamp TEXT,
-            gesture TEXT,
-            value INTEGER
-        )
-        """)
+        try:
+           self.cursor.execute("""
+           INSERT INTO gesture_logs(
+           timestamp,
+           gesture,
+           value
+    )
+          VALUES(?,?,?)
+          """, (
+          timestamp,
+          gesture,
+          value
+    ))
 
         self.conn.commit()
+
+        except sqlite3.Error as e:
+          print("Database error:", e)
+          self.conn.rollback()
 
     def log_action(
         self,
