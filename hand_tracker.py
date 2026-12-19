@@ -129,8 +129,11 @@ class HandTracker:
        if p1 < 0 or p2 < 0 or p1 >= len(self.landmark_list) or p2 >= len(self.landmark_list):
         return 0
 
-        if len(self.landmark_list) == 0:
-            return 0
+       if p1 < 0 or p2 < 0:
+        return 0
+
+       if p1 >= len(self.landmark_list) or p2 >= len(self.landmark_list):
+        return 0
 
         x1 = self.landmark_list[p1][1]
         y1 = self.landmark_list[p1][2]
