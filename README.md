@@ -34,9 +34,9 @@ A real-time computer vision application that uses hand gestures to control Windo
 
 ## Current Limitations
 
-- Mute gesture recognition is implemented, but system mute functionality is not yet connected.
-- Gesture tracking requires a working webcam.
-
+- Gesture recognition and system actions are handled separately.
+- Unsupported or unassigned gestures do not trigger system controls.
+- Gesture accuracy may vary depending on lighting and camera quality.
 
 ## Future Improvements
 
