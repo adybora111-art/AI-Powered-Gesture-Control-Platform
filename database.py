@@ -114,3 +114,8 @@ class GestureDatabase:
 
     def __exit__(self, exc_type, exc_value, traceback):
        self.close()
+    with GestureDatabase() as db:
+      print("Connected:", db.is_connected())
+      print("Total logs:", db.get_total_logs())
+
+       print("Database test completed.")
