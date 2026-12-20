@@ -75,6 +75,12 @@ class GestureDatabase:
         self.conn.commit()
 
     def get_recent_logs(self, limit=20):
+        def get_logs_by_gesture(self, gesture):
+             self.cursor.execute(
+            "SELECT * FROM gesture_logs WHERE gesture = ? ORDER BY id DESC",
+             (gesture,)
+         )
+             return self.cursor.fetchall()
         def get_total_logs(self):
             def get_gesture_statistics(self):
                    self.cursor.execute("""
