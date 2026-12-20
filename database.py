@@ -1,4 +1,5 @@
 import sqlite3
+import csv
 from datetime import datetime
 
 
@@ -105,6 +106,23 @@ class GestureDatabase:
         """)
 
         self.conn.commit()
+    def export_logs_to_csv(self, filename="gesture_logs.csv"):
+    try:
+        self.cursor.execute(
+            "SELECT * FROM gesture_logs ORDER BY id DESC"
+        )
+        rows = self.cursor.fetchall()
+
+        with open(filename, "w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            writer.writerow(["ID", "Gesture", "Value", "Timestamp"])
+            writer.writerows(rows)
+
+        return True
+
+    except (sqlite3.Error, OSError) as error:
+        print(f"Export failed: {error}")
+        return False
 
     def close(self):
 
