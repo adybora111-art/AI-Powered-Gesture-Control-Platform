@@ -69,9 +69,17 @@ class GestureDatabase:
 
     def get_recent_logs(self, limit=20):
         def get_total_logs(self):
-           self.cursor.execute("SELECT COUNT(*) FROM gesture_logs")
-           result = self.cursor.fetchone()
-            return result[0] if result else 0
+            def get_gesture_statistics(self):
+                   self.cursor.execute("""
+                   SELECT gesture, COUNT(*)
+                   FROM gesture_logs
+                   GROUP BY gesture
+                   ORDER BY COUNT(*) DESC
+                       """)
+                    return self.cursor.fetchall()
+                self.cursor.execute("SELECT COUNT(*) FROM gesture_logs")
+                result = self.cursor.fetchone()
+                 return result[0] if result else 0
         if not isinstance(limit, int) or limit <= 0:
             return []
 
