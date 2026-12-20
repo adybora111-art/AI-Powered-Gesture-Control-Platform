@@ -81,8 +81,18 @@ class GestureDatabase:
              (gesture,)
          )
              return self.cursor.fetchall()
-        def get_total_logs(self):
-            def get_gesture_statistics(self):
+         def get_logs_by_date(self, date):
+              self.cursor.execute(
+                   """
+                  SELECT * FROM gesture_logs
+                  WHERE DATE(timestamp) = ?
+                   ORDER BY id DESC
+                  """,
+                 (date,)
+          )
+                   return self.cursor.fetchall()
+         def get_total_logs(self):
+             def get_gesture_statistics(self):
                    self.cursor.execute("""
                    SELECT gesture, COUNT(*)
                    FROM gesture_logs
