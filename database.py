@@ -3,6 +3,12 @@ from datetime import datetime
 
 
 class GestureDatabase:
+    def is_connected(self):
+      try:
+          self.conn.execute("SELECT 1")
+           return True
+      except sqlite3.Error:
+            return False
 
     def __init__(self):
 
