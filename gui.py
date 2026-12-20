@@ -26,6 +26,7 @@ class GestureControlGUI(ctk.CTk):
         self.volume_controller = VolumeController()
         self.brightness_controller = BrightnessController()
         self.database = GestureDatabase()
+        print(self.db.export_logs_to_csv())
 
         self.previous_gesture = ""
         self.p_time = time.time()
