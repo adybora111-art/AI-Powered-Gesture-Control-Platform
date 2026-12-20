@@ -4,8 +4,7 @@ import math
 
 class HandTracker:
 
-    def __init__(
-        self,
+    def __init__(self, detection_confidence=0.7, tracking_confidence=0.7):
         mode=False,
         max_hands=1,
         detection_confidence=0.7,
