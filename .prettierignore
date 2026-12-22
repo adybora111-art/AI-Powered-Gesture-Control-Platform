@@ -1,0 +1,6 @@
+# Generated API clients and schemas
+lib/api-client-react/src/generated/
+lib/api-zod/src/generated/
+
+# Generated mockup components
+artifacts/mockup-sandbox/src/.generated/
