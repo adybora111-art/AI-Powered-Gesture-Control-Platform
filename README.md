@@ -37,6 +37,29 @@ A real-time computer vision application that uses hand gestures to control Windo
 - Gesture recognition and system actions are handled separately.
 - Unsupported or unassigned gestures do not trigger system controls.
 - Gesture accuracy may vary depending on lighting and camera quality.
+- ## Installation
+
+1. Clone the repository:
+
+   git clone https://github.com/adybora111-art/AI-Powered-Gesture-Control-Platform.git
+
+2. Navigate to the project directory:
+
+   cd AI-Powered-Gesture-Control-Platform
+
+3. Install dependencies:
+
+   pip install -r requirements.txt
+
+4. Run the application:
+
+   python main.py
+
+## System Requirements
+
+- Windows
+- Python
+- Webcam
 
 ## Future Improvements
 
